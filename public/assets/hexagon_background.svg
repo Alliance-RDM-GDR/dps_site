@@ -34,7 +34,7 @@
   <!-- LEFT CLUSTER -->
   <g id="left-group">
     <!-- Row 1 -->
-    <use href="#hex" x="80" y="100" class="teal-solid op-20" />
+    <use href="#hex" x="80" y="100" class="teal-solid op-80" />
     <use href="#hex" x="149.28" y="60" class="grey-stroke op-30" stroke-width="1" />
     
     <!-- Row 2 -->
@@ -43,12 +43,12 @@
     <use href="#hex" x="183.92" y="80" class="teal-stroke" stroke-width="2" />
     
     <!-- Row 3 -->
-    <use href="#hex" x="80" y="220" class="teal-solid op-20" />
+    <use href="#hex" x="80" y="220" class="teal-solid op-60" />
     <use href="#hex" x="149.28" y="180" class="grey-stroke op-40" stroke-width="1" />
     <use href="#hex" x="218.56" y="140" class="light-hex" stroke-width="1" />
     
     <!-- Row 4 -->
-    <use href="#hex" x="45.36" y="280" class="secondary" style="fill: #154a4a80;" />
+    <use href="#hex" x="45.36" y="280" class="secondary" style="fill: #154a4a;" />
     <use href="#hex" x="114.64" y="240" class="grey-stroke op-20" stroke-width="1.5" />
     <use href="#hex" x="183.92" y="200" class="teal-solid op-60" />
     <use href="#hex" x="253.2" y="160" class="secondary-stroke op-40" stroke-width="1" />

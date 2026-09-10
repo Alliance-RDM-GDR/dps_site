@@ -16,12 +16,15 @@
     <p class="card-text">{{description}}</p>
     {{/if}}
     {{/if}}
-    {{#if url}}
-    <a href="{{url}}" class="btn btn-primary">
-      Learn More
-    </a>
-    {{/if}}
+
 
   </div>
+  {{#if slug}}
+  <div class="card-footer">
+    <a href="/services/{{slug}}" class="btn btn-outline-tertiary">
+      {{button_text}}
+    </a>
+  </div>
+  {{/if}}
 
 </div>

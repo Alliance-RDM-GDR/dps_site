@@ -5,7 +5,6 @@ const { marked } = require("marked");
 
 const router = express.Router();
 
-
 // -------------------------
 // Policy definitions
 // -------------------------
