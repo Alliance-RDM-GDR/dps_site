@@ -1,0 +1,27 @@
+<div class="card border h-100">
+  {{#if name}}
+  <p class="card-header">
+    {{name}}
+  </p>
+  {{/if}}
+  <div class="card-body p-4">
+    {{#if description}}
+    {{#if bullets}}
+    <ul class="card-text">
+      {{#each description}}
+      <li>{{this}}</li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="card-text">{{description}}</p>
+    {{/if}}
+    {{/if}}
+    {{#if url}}
+    <a href="{{url}}" class="btn btn-primary">
+      Learn More
+    </a>
+    {{/if}}
+
+  </div>
+
+</div>

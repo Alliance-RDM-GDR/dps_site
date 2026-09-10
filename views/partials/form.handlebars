@@ -1,0 +1,30 @@
+<form action="/contact" method="POST" class="w-100 p-4 border rounded ">
+  <h2 class="mb-4">Contact Us</h2>
+  
+  {{#if contactSuccess}}
+    <div class="alert alert-success" role="alert">
+      {{contactSuccess}}
+    </div>
+  {{/if}}
+
+  <!-- Full-width Name Field -->
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input type="text" class="form-control form-control-lg" id="name" name="name" value="{{contactData.name}}" required>
+  </div>
+
+  <!-- Full-width Email Field -->
+  <div class="mb-3">
+    <label for="email" class="form-label">Email address</label>
+    <input type="email" class="form-control form-control-lg" id="email" name="email" value="{{contactData.email}}" required>
+  </div>
+
+  <!-- Full-width Message Field -->
+  <div class="mb-4">
+    <label for="message" class="form-label">Message</label>
+    <textarea class="form-control form-control-lg" id="message" name="message" rows="4" required>{{contactData.message}}</textarea>
+  </div>
+
+  <!-- Full-width Submit Button -->
+  <button type="submit" class="btn btn-secondary btn-lg w-20">Send Message</button>
+</form>

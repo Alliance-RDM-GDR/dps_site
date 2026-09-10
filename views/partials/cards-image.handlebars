@@ -1,0 +1,21 @@
+<div class="card border hex-dark-card h-100">
+   {{#if image_url}}
+  <div class="">
+    <img src="{{image_url}}" class="card-img-top" alt="{{alt}}">
+  </div>
+  {{else}}
+  {{#if icon}}
+  <div class="card-media card-icon">
+    <i class="{{icon}}" aria-hidden="true"></i>
+  </div>
+  {{/if}}
+  {{/if}}
+  <div class="card-body">
+    {{#if title}}
+    <h3 class="card-title text-center">{{title}}</h3>
+    {{/if}}
+    {{#if description}}
+    <p class="card-text text-center">{{description}}</p>
+    {{/if}}
+   </div>
+</div>

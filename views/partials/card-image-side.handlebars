@@ -1,0 +1,25 @@
+<div class="card border mb-3">
+  <div class="row g-0 flex-row-reverse">
+    <!-- Image Column -->
+    <div class="col-md-7">
+      <img src="{{image_url}}" class="img-fluid rounded-end" alt="{{alt}}">
+    </div>
+    <!-- Content Column -->
+    <div class="col-md-5">
+      <div class="card-body">
+        <h3 class="card-title">{{title}}</h3>
+        {{#if text}}
+    {{#if bullets}}
+    <ul class="card-text">
+      {{#each text}}
+      <li>{{this}}</li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="card-text">{{text}}</p>
+    {{/if}}
+    {{/if}}
+      </div>
+    </div>
+  </div>
+</div>

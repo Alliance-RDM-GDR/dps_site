@@ -1,0 +1,89 @@
+<section class="page-header py-5">
+  <div class="container">
+    <div class="row d-flex align-items-center">
+      <div class="col-lg-12">
+        <h1 class="display-4 fw-bold">
+          {{header}}
+        </h1>
+        <h2>
+          {{tag_line}}
+        </h2>
+        {{elevator}}
+        <div class="d-flex flex-nowrap align-items-center gap-2 justify-content-start mt-3">
+          {{#each buttons}}
+          {{> buttons}}
+          {{/each}}
+        </div>
+      </div>
+    </div>
+</section>
+
+<section class="pt-3 hex-decoration">
+  {{> hexagon}}
+  <div class="container">
+    <div class="row">
+      <h2 class="my-3 display-5 fw-bold">What We Do</h2>
+      {{#each activity_overview}}
+      <div class="col-3">
+        {{> cards-image}}
+      </div>
+      {{/each}}
+    </div>
+    <div class="row">
+      <div class="col-3 mt-4">
+        {{#each button_activity}}
+        {{> buttons}}
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</section>
+{{!-- <section class="mt-4">
+  <div class="container">
+    <div class="row">
+      <h2 class="my-4 display-5 fw-bold">Preservation in the Research Lifecycle</h2>
+     
+      
+      <div class="col-12 border">
+        <img src="../assets/research_cycle.jpg" width="1200px" alt="">
+      </div>
+    
+    </div>
+  </div>
+</section> --}}
+<section>
+  <div class="container">
+    <div class="row">
+      <h2 class="mt-4 display-5 fw-bold">How We Can Help</h2>
+    </div>
+  </div>
+  <div class="tech-section">
+    <div class="container">
+      <div class="row justify-content-center gap-3 container-highlight">
+        {{#each service_overview}}
+        <div class="col-3 mt-5">
+          {{> cards-image}}
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cards-section">
+  <div class="container">
+    <div class="row justify-content-center gap-3">
+      <h2 class="my-4 display-4 fw-bold">Learn More</h2>
+      {{#each profile}}
+      <div class="col-3">
+        {{> cards-image}}
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+{{!-- <section class="mb-4">
+  <div class="container">
+    {{> form}}
+  </div>
+</section> --}}

@@ -1,0 +1,70 @@
+<section class="py-4 page-header">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <h1 class="display-4 fw-bold">Policies and Strategies</h1>
+        <p>The following policies and strategies apply to Digital Preservation Services (DPS) and the services that DPS provides. The Service is offered by the Digital Research Alliance of Canada (DRAC).</p>
+      </div>
+    </div>
+  </div>
+</section>
+{{!-- <section class="hex-decoration">
+  {{> hexagon}}
+  <div class="container mt-4">
+    {{#each policies}}
+    <div class="row mb-3">
+      <div class="col-lg-4">
+        {{> cards}}
+      </div>
+    </div>
+  </div>
+</section> --}}
+<section class="hex-decoration">
+  {{> hexagon}}
+<div class="container py-5">
+
+  <div class="row">
+
+    <!-- Sidebar -->
+    <aside class="col-md-3 mb-4">
+
+      <div class="policy-sidebar">
+
+        <div class="list-group">
+
+          {{#each policies}}
+
+          <a href="/policies/{{slug}}" class="list-group-item list-group-item-action
+                            {{#if active}}active{{/if}}">
+            {{title}}
+          </a>
+
+          {{/each}}
+
+        </div>
+
+      </div>
+
+    </aside>
+
+
+    <!-- Policy content -->
+    <div class="col-md-9 policy">
+
+      <article class="policy-content">
+
+        <h2 class="display-5 fw-bold">{{policy.title}}</h2>
+
+        <hr>
+
+        {{{policy.content}}}
+
+      </article>
+
+    </div>
+
+  </div>
+
+</div>
+
+</section>
