@@ -53,7 +53,7 @@ const policies = [
 // -------------------------
 
 router.get("/", (req, res) => {
-    res.redirect("/policies/terms-of-use");
+    res.redirect("policies/terms-of-use");
 });
 
 

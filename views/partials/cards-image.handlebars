@@ -18,4 +18,11 @@
     <p class="card-text text-center">{{description}}</p>
     {{/if}}
    </div>
+   {{#if slug}}
+  <div class="card-footer">
+    <a href="/activities/{{slug}}" class="btn btn-outline-tertiary">
+      {{button_text}}
+    </a>
+  </div>
+  {{/if}}
 </div>

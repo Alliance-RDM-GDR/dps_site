@@ -11,7 +11,7 @@ router.get("/", (req, res) => {
     tag_line: "Providing access to date over time",
     buttons: [
       {
-        url: "/mandate",
+        url: "/about-us",
         text: "About Us"
 
       },
@@ -53,22 +53,11 @@ router.get("/", (req, res) => {
 
     button_activity: [
       {
-        url: "/",
+        url: "/activitites",
         text: "Learn about activities",
       },
     ],
-    cycle: [
-      {
-        title: "Preservation Occurs...",
-        image_url: "../assets/research_cycle.jpg",
-        text: [
-          "Advocacy and Outreach",
-          "Collaboration and Community",
-          "Service Support and Improvements",
-          "Transparency"
-        ],bullets: true
-      },
-    ],
+    
     service_overview: [
       {
         title: "Direct-to-Digital Preservation (D2DP)",
@@ -132,26 +121,7 @@ router.get("/", (req, res) => {
         image_url: "https://placehold.co/600x400",
         description: "Chocolate cake chocolate cotton candy gingerbread sweet cookie jelly-o.",
       },
-      // {
-      //   title: "Policies",
-      //   image_url: "https://placehold.co/600x400",
-      //   description: "Chocolate cake chocolate cotton candy gingerbread sweet cookie jelly-o.",
-      // },
     ],
-    rdm: [
-      {
-        // title: "DMP Assistant",
-        image_url: "../assets/DMP-PGD_logo_english.png",
-      },
-      {
-        // title: "FRDR",
-        image_url: "../assets/FRDR_acronym_english_centered.png",
-      },
-      {
-        // title: "Lunaris",
-        image_url: "../assets/LUNARIS_logo_centered.png",
-      }
-    ]
 
   });
 

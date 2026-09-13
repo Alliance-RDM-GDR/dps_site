@@ -59,12 +59,7 @@ router.get("/:slug", (req, res) => {
   const markdown = fs.readFileSync(filePath, "utf8");
 
   const content = marked.parse(markdown);
-
-  // const navigation = services.map(p => ({
-  //   ...p,
-  //   active: p.slug === service.slug
-  // }));
-
+  
   res.render("services", {
     title: "Services",
 
@@ -90,9 +85,6 @@ router.get("/:slug", (req, res) => {
         slug: "service-overview",
       },
     ],
-
-
-    // services: navigation,
 
     service: {
       ...service,

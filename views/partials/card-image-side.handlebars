@@ -1,24 +1,26 @@
-<div class="card border mb-3">
+<div class="card mb-3">
   <div class="row g-0 flex-row-reverse">
     <!-- Image Column -->
-    <div class="col-md-7">
-      <img src="{{image_url}}" class="img-fluid rounded-end" alt="{{alt}}">
+    <div class="col-md-4">
+      <img src="{{image_url}}" class="img-fluid rounded-end" alt="{{alt}}" width="500px">
     </div>
     <!-- Content Column -->
-    <div class="col-md-5">
+    <div class="col-md-8">
       <div class="card-body">
+        {{#if title}}
         <h3 class="card-title">{{title}}</h3>
+        {{/if}}
         {{#if text}}
-    {{#if bullets}}
-    <ul class="card-text">
-      {{#each text}}
-      <li>{{this}}</li>
-      {{/each}}
-    </ul>
-    {{else}}
-    <p class="card-text">{{text}}</p>
-    {{/if}}
-    {{/if}}
+        {{#if bullets}}
+        <ul class="card-text">
+          {{#each text}}
+          <li>{{this}}</li>
+          {{/each}}
+        </ul>
+        {{else}}
+        <p class="card-text">{{text}}</p>
+        {{/if}}
+        {{/if}}
       </div>
     </div>
   </div>
