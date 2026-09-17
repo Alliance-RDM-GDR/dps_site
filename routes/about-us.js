@@ -19,25 +19,10 @@ router.get("/", (req, res) => {
 
     description: "Digital Preservation Services is responsible for developing strategies and enacting activities that contribute to the long-term access and reuse of datasets. The service is also responsible for determining long-term retention of datasets through the application of appraisal and reappraisal strategies and deaccession workflows. Digital Preservation Services is responsible for identifying gaps and areas of improvement in an effort to develop more robust and efficient activities to ensure long-term access and reuse of the data.",
 
-    // mandate_highlights: [
-    //   {
-    //     title: "Appraisal"
-    //   },
-    //   {
-    //     title: "Continued Access"
-    //   },
-    //   {
-    //     title: "Data Reuse"
-    //   },
-    //   {
-    //     title: "Deaccession"
-    //   },
-    // ],
-
     governance: [
       {
         title: "Governance",
-        image_url: "../assets/governance.png",
+        image_url: "../assets/images/governance.png",
       },
     ],
     overview: [

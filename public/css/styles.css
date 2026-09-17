@@ -12,11 +12,12 @@
 /* -----------------------------------
    Branding Colours
 ----------------------------------- */
-
 :root {
     --brand-primary: #32322F;
     --brand-secondary: #154a4a;
+    --brand-secondary-hover:#2B5D5D;
     --brand-tertiary: #D6AB00;
+    --brand-tertiary-hover: #E8D18A;
     --brand-light: #FBFAFA;
     --brand-teal: #51BE9C; 
     --brand-grey:#B7B6B3;
@@ -42,8 +43,17 @@ body {
   background-color: var(--brand-secondary);
 }
 
-.btn-outline-tertiary {
-  border: solid var(--brand-tertiary) 3px
+.btn-secondary:hover {
+  background-color: var(--brand-secondary-hover);
+  border: var(--brand-secondary-hover);
+}
+
+.btn-tertiary {
+  background-color: var(--brand-tertiary-hover)
+}
+
+.btn-tertiary:hover {
+  background-color: var(--brand-tertiary)
 }
 
 .elevator {
@@ -56,7 +66,15 @@ body {
 }
 
 footer {
-  background-color: #32322F;
+  background-color: var(--brand-primary);
+}
+
+footer h4 {
+  color: var(--brand-tertiary)
+}
+
+footer .col{
+  border: left solid 3px;
 }
 
 /* -----------------------------------
@@ -105,8 +123,6 @@ footer {
   font-size: 5rem;
   color: var(--brand-primary-opc);
 }
-
-
 
 /* ---------------------------------
    Hexagon decoration container

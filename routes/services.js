@@ -69,7 +69,7 @@ router.get("/:slug", (req, res) => {
       {
         name: "D2DP",
         description: "I have datasets that are published in a repository but the repository doesn't have a preservation component.",
-        button_text: "Some Text",
+        button_text: "D2DP",
         slug:"d2dp",
       },
       {
@@ -80,8 +80,8 @@ router.get("/:slug", (req, res) => {
       },
       {
         name: "Service Overview",
-        description: "Some text goes here",
-        button_text: "Some Text",
+        description: "DPS can provide and overview of digital preservation in general and specific elements of the Service.",
+        button_text: "Service Overview",
         slug: "service-overview",
       },
     ],
