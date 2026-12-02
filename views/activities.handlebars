@@ -1,78 +1,35 @@
-<section class="py-4 page-header">
+<section class="hero">
   <div class="container">
-    <div class="row">
-      <div class="col-lg-12">
-        <h1 class="display-4 fw-bold">Activities</h1>
-        {{description}}
-      </div>
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7"><p class="eyebrow">Preservation practices</p><h1>{{#if activity}}{{activity.title}}{{else}}Good practices for lasting access{{/if}}</h1><p class="page-lead">{{description}}</p></div>
+      
     </div>
   </div>
 </section>
-
-<section class="pt-4 hex-decoration">
-  {{> hexagon}}
+{{#if activity}}
+<section class="section-pad"><div class="container content-narrow"><a class="back-link" href="/practices"><i class="bi bi-arrow-left"></i> All practices</a><article class="rich-content mt-4">{{{activity.content}}}</article></div></section>
+{{else}}
+<section class="section-pad">
   <div class="container">
-    <div class="row mt-4">
-      <h2 class="display-5 fw-bold">Preservation in the Research Lifecycle</h2>
-    </div>
-    <div class="row mt-3">
-      <div class="col-12">
-        {{description_cycle}}
-      </div>
-    </div>
-    <div class="row mt-3">
-      <div class="col-md-6">
-        {{#each cycle}}
-        {{> cards}}
-        {{/each}}
-      </div>
-      <div class="col-md-6">
-        <div class="card shadow-sm border">
-          <img src={{image_url}} class="mx-auto d-block" width="500px" alt="The research stages: plan, collect, process, analyze, deposit, preserve, reuse.">
-        </div>
-      </div>
-    </div>
-  </div>
-  </div>
-</section>
-
-<section class="pt-3 services">
-  <div class="container">
-    <h2 class="display-5 fw-bold">Activities</h2>
-  </div>
-  <div class="tech-section border">
-    <div class="container">
-      <div class="row my-5">
-        {{#each activity_overview}}
-        <div class="col-3 my-3">
-          {{> cards-image}}
-        </div>
-        {{/each}}
-      </div>
-      <div class="row">
-        <div class="col-3 mt-4">
-          {{#each button_activity}}
-          {{> buttons}}
-          {{/each}}
-        </div>
-      </div>
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5"><p class="eyebrow">Research Data Lifecycle</p><h2 class="section-title">Preservation is an ongoing activity</h2><p class="section-intro">{{description_cycle}}</p></div>
+      <div class="col-lg-7"><div class="lifecycle-horizontal">
+        <div><b>01</b><i class="bi bi-lightbulb"></i><strong>Plan</strong><small>Identify needs</small></div>
+        <div><b>02</b><i class="bi bi-folder2"></i><strong>Collect</strong><small>Capture context</small></div>
+        <div><b>03</b><i class="bi bi-card-text"></i><strong>Document</strong><small>Describe data</small></div>
+        <div><b>04</b><i class="bi bi-shield-check"></i><strong>Preserve</strong><small>Maintain integrity</small></div>
+        <div><b>05</b><i class="bi bi-arrow-repeat"></i><strong>Reuse</strong><small>Enable access</small></div>
+      </div></div>
     </div>
   </div>
 </section>
-<section class="hex-decoration hex-bottom-left">
-  {{> hexagon}}
-  <div class="container mt-5">
-  <!-- Activity content -->
-
-  <div class="col-md-12 mb-4">
-
-    <article class="policy-content card border p-5">
-
-      <h2 class="display-5 fw-bold">{{activity.title}}</h2>
-      <hr>
-      {{{activity.content}}}
-
-    </article>
+<section class="section-pad section-muted">
+  <div class="container"><p class="eyebrow">Key practices</p><h2 class="section-title">Activities that support continued access</h2>
+    <div class="practice-list">
+      {{#each activity_overview}}
+      <a href="/practices/{{slug}}" class="practice-row"><span class="practice-row-icon"><i class="{{icon}}"></i></span><span class="practice-row-copy"><strong>{{title}}</strong><small>{{description}}</small></span><span class="text-link">Learn more <i class="bi bi-arrow-right"></i></span></a>
+      {{/each}}
     </div>
   </div>
 </section>
+{{/if}}

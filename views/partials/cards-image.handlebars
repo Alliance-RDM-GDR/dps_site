@@ -1,27 +1,22 @@
-<div class="card border hex-dark-card h-100">
-   {{#if image_url}}
-  <div class="">
-    <img src="{{image_url}}" class="card-img-top" alt="{{alt}}">
-  </div>
-  {{else}}
+<div class="card resource-card h-100 text-center">
   {{#if icon}}
-  <div class="card-media card-icon">
-    <i class="{{icon}}" aria-hidden="true"></i>
-  </div>
+    <i class="{{icon}}" aria-hidden="true"></i></span>
   {{/if}}
+   {{#if number}}
+    <span class="journey-number">{{number}}</span>
   {{/if}}
-  <div class="card-body">
+  <div>
     {{#if title}}
-    <h3 class="card-title text-center">{{title}}</h3>
+    <h3 class="text-center">{{title}}</h3>
     {{/if}}
     {{#if description}}
-    <p class="card-text text-center">{{description}}</p>
+    <p class="text-center">{{description}}</p>
     {{/if}}
    </div>
    {{#if slug}}
-  <div class="card-footer">
-    <a href="/activities/{{slug}}" class="btn btn-md btn-tertiary">
-      {{button_text}}
+  <div>
+    <a href="{{slug}}">
+      {{link}} <i class="{{link_icon}}" aria-hidden="true"></i>
     </a>
   </div>
   {{/if}}

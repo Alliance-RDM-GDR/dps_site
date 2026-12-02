@@ -1,58 +1,42 @@
-<section class="py-4 page-header">
+<section class="hero">
   <div class="container">
-    <div class="row">
-      <div class="col-lg-12">
-        <h1 class="display-4 fw-bold">Policies and Strategies</h1>
-        <p>The following policies and strategies apply to Digital Preservation Services (DPS) and the services that DPS provides. The Service is offered by the Digital Research Alliance of Canada (DRAC).</p>
-      </div>
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7"><p class="eyebrow">Policies &amp; strategies</p>
+      <h1>Our commitment to digital preservation.</h1><p class="page-lead">Explore the policies, strategies and frameworks that guide our work and support the stewardship of born-digital research data.</p></div>
     </div>
   </div>
 </section>
-<section class="hex-decoration">
-  {{> hexagon}}
-<div class="container py-5">
-
-  <div class="row">
-
-    <!-- Sidebar -->
-    <aside class="col-md-3 mb-4">
-
-      <div class="policy-sidebar">
-
-        <div class="list-group">
-
-          {{#each policies}}
-
-          <a href="/policies/{{slug}}" class="list-group-item list-group-item-action
-                {{#if active}}active{{/if}}">
-            {{title}}
-          </a>
-
-          {{/each}}
-
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-5">
+      <aside class="col-lg-4">
+        <div class="document-sidebar"><p class="eyebrow">Document Library</p><h2>Browse documents</h2><p>Select a document to view its contents.</p>
+          <nav class="list-group policy-list" aria-label="Policies and strategies">
+            {{#each policies}}<a href="/policies/{{slug}}" class="list-group-item list-group-item-action {{#if active}}active{{/if}}"><span>{{title}}</span><i class="bi bi-plus-lg"></i></a>{{/each}}
+          </nav>
         </div>
-
+      </aside>
+      <div class="col-lg-8">
+        {{#if policy}}
+        <article class="document-panel">
+          <div class="document-meta"><span class="eyebrow">Policy / Strategy Document</span></div>
+          <h2>{{policy.title}}</h2><hr>
+          <div class="rich-content">{{{policy.content}}}</div>
+          <a class="back-link d-inline-block mt-4" href="/policies"><i class="bi bi-arrow-left"></i> Back to all documents</a>
+        </article>
+        {{else}}
+        <div class="policy-intro-panel">
+          <span class="feature-icon"><i class="bi bi-info-circle-fill"></i></span>
+          <div><h2>Governance and guidance</h2><p>These documents provide a shared foundation for preservation decisions, service activities, responsibilities and the management of research data over time.</p></div>
+        </div>
+        <div class="policy-principles mt-4">
+          <h2>What these documents support</h2>
+          <div><i class="bi bi-check-circle-fill"></i><span><strong>Consistent decisions</strong><small>Documented approaches to preservation and stewardship.</small></span></div>
+          <div><i class="bi bi-check-circle-fill"></i><span><strong>Transparency</strong><small>Clear expectations, responsibilities and processes.</small></span></div>
+          <div><i class="bi bi-check-circle-fill"></i><span><strong>Long-term planning</strong><small>A framework for managing risks and change over time.</small></span></div>
+        </div>
+        {{/if}}
       </div>
-
-    </aside>
-
-
-    <!-- Policy content -->
-    <div class="col-md-9 policy">
-
-      <article class="policy-content card p-5 border">
-
-        <h2 class="display-5 fw-bold">{{policy.title}}</h2>
-
-        <hr>
-
-        {{{policy.content}}}
-
-      </article>
-
     </div>
-
   </div>
-</div>
-
 </section>
