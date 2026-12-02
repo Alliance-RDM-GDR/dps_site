@@ -8,7 +8,7 @@ router.get("/", (req, res) => {
   res.render("about-us", {
     title: "About Us",
     
-    about_us:"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in",
+    about_us:"Digital Preservation Services supports the long-term integrity, accessibility, understandability and reuse of born-digital research data. The service develops strategies and activities that help research data remain usable as technologies, formats and research needs change.",
 
     team: [
       {

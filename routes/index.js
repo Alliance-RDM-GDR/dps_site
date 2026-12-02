@@ -1,131 +1,66 @@
-const express = require("express");
+const express = require('express')
+const router = express.Router()
 
-const router = express.Router();
+router.get('/', (req, res) => {
+  res.render('home', {
+    title: 'Home',
+    first_heading: "Digital Preservation Services",
+    second_heading: "Providing access to data over time",
+    elevator:
+      'Digital Preservation Services helps protect, maintain and provide access to research data and over time.',
+    btn_gold: "Explore our services",
+    btn_outline: "Learn about preservation",
 
-
-router.get("/", (req, res) => {
-
-  res.render("home", {
-    title: "Home",
-    header: "Digital Preservation Services",
-    tag_line: "Providing access to date over time",
-    buttons: [
+    // ============================
+    eyebrow_pres_journey: "A continuous process",
+    quick_links: [
       {
-        url: "/about-us",
-        text: "About Us"
-
+        number: "01",
+        title: 'Plan',
+        description: 'Identify preservation needs, responsibilities and the risks that may affect your research data.',
       },
       {
-        url: "/services",
-        text: "Services"
-
+        number: "02",
+        title: 'Describe',
+        description: 'Capture documentation, metadata and context so data can be understood in the future.',
       },
       {
-        url: "/contact",
-        text: "Get In Touch"
-
-      },
-    ],
-    elevator: "Digital Preservation Services provides long-term stewardship for research data, ensuring they remain authentic, accessible, understandable, and reusable over time. The Service combines trusted preservation workflows, secure storage, integrity monitoring, rich metadata, and preservation planning to safeguard research outputs against technological change and data loss, supporting open science, reproducibility, and the enduring value of Canada's research.",
-
-    activity_overview: [
-      {
-        title: "Integrity Monitoring",
-        icon: "bi bi-check-square",
-        description: "Regular checks ensure that your data remains unchanged.",
+        number: "03",
+        title: 'Maintain',
+        description: 'Monitor integrity, assess formats and manage changes in systems and technologies.',
       },
       {
-        title: "Preservation Workflows",
-        icon: "bi bi-list-task",
-        description: "Implementation of trusted workflows for consistency.",
-      },
-      {
-        title: "Secure Storage",
-        icon: "bi bi-archive",
-        description: "Secure storage protects against unauthorized access.",
-      },
-      {
-        title: "Storage Replication",
-        icon: "bi bi-copy",
-        description: "Multiple copies protect against loss and system failure.",
+        number: "04",
+        title: 'Enable resuse',
+        description: 'Support continued access and the responsible discovery, interpretation and reuse of data.',
       },
     ],
 
-    button_activity: [
-      {
-        url: "/activitites",
-        text: "Learn about activities",
-      },
-    ],
-    
     service_overview: [
       {
-        title: "Direct-to-Digital Preservation (D2DP)",
-        icon: "bi bi-signpost",
-        description: "Regular checks ensure that your data remains unchanged.",
+        title: 'Consultation and Guidance',
+        description:
+          'Discuss preservation questions, requirements and possible approaches.',
+        icon: 'bi bi-chat-square-text',
+        url: '/services'
       },
       {
-        title: "Consultancy",
-        icon: "bi bi-question-square",
-        description: "Secure storage protects against unauthorized access.",
+        title: 'Direct to Digital Preservation',
+        description:
+          "Our Direct to Digital Preservation workflow allows users to use Digital Preservation Services without the repository layer.",
+        icon: 'bi bi-clipboard2-check',
+        url: '/services'
       },
       {
-        title: "Service Overview",
-        icon: "bi bi-easel",
-        description: "Multiple copies protect against loss and system failure.",
+        title: 'Services Overview',
+        description:
+          'For those that want to learn about what we do, DPS would be happy to provide an overview.',
+        icon: 'bi bi-file-earmark-binary',
+        url: '/services'
       },
-    ],
+      
+    ]
+  })
+})
 
-    activity_overview: [
-      {
-        title: "Integrity Monitoring",
-        icon: "bi bi-check-square",
-        description: "Regular checks ensure that your data remains unchanged.",
-      },
-      {
-        title: "Preservation Workflows",
-        icon: "bi bi-list-task",
-        description: "Implementation of trusted workflows for consistency.",
-      },
-      {
-        title: "Secure Storage",
-        icon: "bi bi-archive",
-        description: "Secure storage protects against unauthorized access.",
-      },
-      {
-        title: "Storage Replication",
-        icon: "bi bi-copy",
-        description: "Multiple copies protect against loss and system failure.",
-      },
-    ],
-
-    button_activity: [
-      {
-        url: "/",
-        text: "Learn about activities",
-      },
-    ],
-    profile: [
-      {
-        title: "Services",
-        image_url: "https://placehold.co/600x400",
-        description: "Chocolate cake chocolate cotton candy gingerbread sweet cookie jelly-o.",
-      },
-      {
-        title: "Resources",
-        image_url: "https://placehold.co/600x400",
-        description: "Chocolate cake chocolate cotton candy gingerbread sweet cookie jelly-o.",
-      },
-      {
-        title: "Activities",
-        image_url: "https://placehold.co/600x400",
-        description: "Chocolate cake chocolate cotton candy gingerbread sweet cookie jelly-o.",
-      },
-    ],
-
-  });
-
-});
-
-
-module.exports = router;
+module.exports = router
