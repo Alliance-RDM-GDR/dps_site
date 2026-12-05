@@ -14,23 +14,28 @@ const indexRoutes = require("./routes/index");
 const aboutRoutes = require("./routes/about-us");
 const servicesRoutes = require("./routes/services");
 const policiesRoutes = require("./routes/policies");
-const practicesRoutes = require("./routes/activities");
+const activitiesRoutes = require("./routes/activities");
 const resourcesRoutes = require("./routes/resources");
-// const newsRoutes = require("./routes/news");
-// const primerRoutes = require("./routes/primers");
-// const formatsRoutes = require("./routes/formats");
-
+const primerRoutes = require("./routes/primers")
+const formatsRoutes = require("./routes/formats")
+const newsRoutes = require("./routes/news")
 
 app.use("/", indexRoutes);
 app.use("/about-us", aboutRoutes);
-app.use("/services", servicesRoutes);
-app.use("/policies", policiesRoutes);
-app.use("/practices", practicesRoutes);
-app.use("/activities", (req, res) => res.redirect(301, "/practices"));
+app.use("/services", servicesRoutes.router);
+app.use("/policies", policiesRoutes.router);
+app.use("/activities", activitiesRoutes.router);
 app.use("/resources", resourcesRoutes);
-// app.use("/news", newsRoutes);
-// app.use("/primers", primerRoutes);
-// app.use("/formats", formatsRoutes);
+app.use("/primers", primerRoutes)
+app.use("/formats", formatsRoutes)
+app.use("/news", newsRoutes)
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

@@ -40,4 +40,7 @@ router.get("/:slug", (req, res) => {
   });
 });
 
-module.exports = router;
+module.exports = {
+  router,
+  activities
+};

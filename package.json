@@ -3,13 +3,17 @@
     "bootstrap-icons": "^1.13.1",
     "express": "^5.2.1",
     "express-handlebars": "^9.0.1",
+    "glob": "^11.1.0",
+    "handlebars": "^4.7.10",
     "marked": "^18.0.12"
   },
   "devDependencies": {
+    "gulp": "^5.0.1",
     "nodemon": "^3.1.14"
   },
   "scripts": {
     "start": "node app.js",
-    "dev": "nodemon app.js"
+    "dev": "nodemon app.js",
+    "build": "gulp build"
   }
 }
