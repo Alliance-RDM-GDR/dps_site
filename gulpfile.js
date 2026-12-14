@@ -139,6 +139,41 @@ async function renderPages() {
   }
 }
 
+async function applyBasePath() {
+  const basePath = process.env.SITE_BASE_PATH || "";
+
+  if (!basePath) return;
+
+  async function processDirectory(directory) {
+    const entries = await fs.promises.readdir(directory, {
+      withFileTypes: true
+    });
+
+    for (const entry of entries) {
+      const filePath = path.join(directory, entry.name);
+
+      if (entry.isDirectory()) {
+        await processDirectory(filePath);
+      } else if (/\.(html|css)$/.test(entry.name)) {
+        let content = await fs.promises.readFile(filePath, "utf8");
+
+        content = content.replace(
+          /(\b(?:href|src|action)\s*=\s*["'])\/(?!\/)/g,
+          `$1${basePath}/`
+        );
+
+        content = content.replace(
+          /url\(\s*(["']?)\/(?!\/)/g,
+          `url($1${basePath}/`
+        );
+
+        await fs.promises.writeFile(filePath, content, "utf8");
+      }
+    }
+  }
+
+  await processDirectory(DIST_DIR);
+}
 // Copy CSS, JavaScript, images and other public assets
 function copyAssets() {
   return src('public/**/*', {
@@ -161,7 +196,8 @@ exports.discoverServicePages = discoverServicePages;
 exports.build = series(
   clean,
   renderPages,
-  copyAssets
+  copyAssets,
+  applyBasePath
 );
 
 exports.default = exports.build;

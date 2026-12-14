@@ -7,8 +7,8 @@
 Branding
 ----------------------------------- */
 :root {
-  --ink: #263238;
-  --ink-soft: #526168;
+  --ink: #32322F;;
+  --ink-soft: #B7B6B3;
   --teal: #154A4A;
   --teal-deep: #103B3B;
   --teal-mid: #2B6665;
@@ -157,7 +157,7 @@ a:hover {
 }
 
 .section-intro {
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: 1.06rem;
   max-width: 760px;
 }
@@ -177,8 +177,8 @@ a:hover {
   height: 100%;
   padding: 0.75rem;
   border: 1px solid var(--line);
-  border-radius: 5px;
-  background: var(--white)
+  border-radius: 7px;
+  background: var(--paper);
 }
 
 .resource-card h3 {
@@ -188,7 +188,7 @@ a:hover {
 
 .resource-card p,
 .resource-card li {
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .resource-table-wrap {
@@ -260,15 +260,26 @@ a:hover {
 }
 
 .btn-gold {
-  color: var(--teal-deep);
+  color: var(--ink);
   background: var(--gold);
-  border: 1px solid var(--gold);
+  /* border: 1px solid var(--gold); */
 }
 
 .btn-gold:hover {
-  color: var(--teal-deep);
+  color: var(--ink);
   background: #E8C85D;
-  border-color: #E8C85D;
+  /* border-color: #E8C85D; */
+}
+
+.btn-gold:focus-visible {
+  color: var(--ink);
+  background: #E8C85D;
+  outline: 3px solid #f8f9fa;
+  outline-offset: 2px;
+  /* border-color: var(--bs-btn-hover-border-color); */
+  /* outline-offset: 3px; */
+  /* box-shadow: var(--bs-btn-focus-box-shadow); */
+
 }
 
 .btn-teal {
@@ -304,10 +315,12 @@ a:hover {
 }
 
 .feature-icon {
-  background: var(--teal-deep)
+  background: var(--gold-soft);
+  font-size: 2rem;
+  border-radius: 50%;
+  padding: 0.75rem;
+  margin-bottom: 2.5rem;
 }
-
-
 
 .text-link {
   display: inline-flex;
@@ -353,12 +366,9 @@ a:hover {
 }
 
 .value-panel small {
-  color: var(--ink-soft);
+  color: var(--ink);
   margin-top: .15rem;
 }
-
-
-
 
 .wide-link-card {
   display: flex;
@@ -423,7 +433,7 @@ a:hover {
 }
 
 .page-lead {
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: 1.1rem;
   max-width: 820px;
   margin-bottom: 0;
@@ -474,7 +484,7 @@ a:hover {
 }
 
 .principle-card p {
-  color: var(--ink-soft);
+  color: var(--ink);
   margin: 0;
 }
 
@@ -488,7 +498,7 @@ a:hover {
 }
 
 .document-sidebar p {
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: .9rem;
 }
 
@@ -546,7 +556,7 @@ a:hover {
 }
 
 .document-label {
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: .8rem;
 }
 
@@ -561,7 +571,7 @@ a:hover {
 }
 
 .document-intro p {
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .rich-content {
@@ -632,7 +642,7 @@ a:hover {
 }
 
 .lifecycle-list small {
-  color: var(--ink-soft);
+  color: var(--ink);
   margin-top: .2rem;
 }
 
@@ -650,7 +660,7 @@ a:hover {
 }
 
 .empty-state p {
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 /* -----------------------------------
@@ -944,7 +954,7 @@ Media Queries
 }
 
 .concept-card span {
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: .82rem;
 }
 
@@ -1035,7 +1045,7 @@ Media Queries
 
 .service-feature-card p {
   font-size: .9rem;
-  color: var(--ink-soft);
+  color: var(--ink);
   flex: 1
 }
 
@@ -1067,7 +1077,7 @@ Media Queries
 
 .assistance-band p {
   margin: .2rem 0 0;
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: .9rem
 }
 
@@ -1145,7 +1155,7 @@ Media Queries
 
 .resource-filter-list label {
   font-size: .9rem;
-  color: var(--ink-soft);
+  color: var(--ink);
   display: flex;
   gap: .55rem;
   align-items: center
@@ -1153,12 +1163,6 @@ Media Queries
 
 .resource-filter-list input {
   accent-color: var(--teal)
-}
-
-.resource-card {
-  border-radius: 7px;
-  background: #FBFAF7;
-  border-color: #E9E6DE;
 }
 
 .resource-card>i {
@@ -1286,7 +1290,7 @@ Media Queries
 
 .lifecycle-horizontal small {
   font-size: .72rem;
-  color: var(--ink-soft)
+  color: var(--ink)
 }
 
 .practice-list {
@@ -1339,7 +1343,7 @@ Media Queries
 }
 
 .practice-row-copy small {
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: .86rem
 }
 
@@ -1383,7 +1387,7 @@ Media Queries
 }
 
 .policy-intro-panel p {
-  color: var(--ink-soft);
+  color: var(--ink);
   margin: 0
 }
 
@@ -1410,16 +1414,7 @@ Media Queries
 }
 
 .policy-principles small {
-  color: var(--ink-soft)
-}
-
-.news-hero-art {
-  background: radial-gradient(circle, #DCEBE7 0 44%, transparent 45%)
-}
-
-.news-hero-art i {
-  font-size: 9rem;
-  color: var(--teal)
+  color: var(--ink)
 }
 
 .news-tabs {
@@ -1433,7 +1428,7 @@ Media Queries
   padding: .6rem .1rem;
   font-weight: 700;
   font-size: .9rem;
-  color: var(--ink-soft)
+  color: var(--ink)
 }
 
 .news-tabs .active {
@@ -1450,16 +1445,16 @@ Media Queries
   border-radius: 8px
 }
 
-.news-empty .feature-icon {
+/* .news-empty .feature-icon {
   margin: 0 auto 1rem
-}
+} */
 
 .news-empty h2 {
   font-size: 1.8rem
 }
 
 .news-empty p {
-  color: var(--ink-soft)
+  color: var(--ink)
 }
 
 @media(max-width:991.98px) {
@@ -1555,9 +1550,8 @@ Media Queries
 }
 
 .preservation-journey-section {
-  background-color: var(--paper);
+  background-color: #52616810
 }
-
 
 /* Consistent card media area */
 .card-media {
@@ -1599,4 +1593,36 @@ Media Queries
 .community {
   font-size:8rem;
   /* backgound: var(--gold-soft) */
+}
+
+/* .hero-image {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.2);
+} */
+ 
+.hero {
+  position: relative;
+  background-color: #154A4A;
+  background-size: cover;
+  background-position: center;
+  color: #FBFAFA;
+  overflow: hidden;
+}
+
+.hero-home {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(21, 74, 74, 0.98) 0%,
+      rgba(21, 74, 74, 0.85) 40%,
+      rgba(21, 74, 74, 0.25) 100%
+    ),
+    url("../assets/images/Digital_Earth.jpg");
+}
+@media (max-width: 991px) {
+  .hero-image {
+    height: 260px;
+  }
 }
