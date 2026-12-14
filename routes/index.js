@@ -31,7 +31,7 @@ router.get('/', (req, res) => {
       },
       {
         number: "04",
-        title: 'Enable resuse',
+        title: 'Enable reuse',
         description: 'Support continued access and the responsible discovery, interpretation and reuse of data.',
       },
     ],
