@@ -11,10 +11,9 @@ const activities = [
 
 router.get("/", (req, res) => {
   res.render("activities", {
-    title: "Preservation Practices",
-    description: "Preservation practices help maintain the integrity, accessibility and usability of born-digital research data over time.",
+    title: "Digital Preservation Activities",
+    description: "Digital preservation activities help maintain the integrity, accessibility and usability of born-digital research data over time.",
     description_cycle: "Preservation considerations are relevant throughout the research data lifecycle. Decisions made during planning, collection, processing, analysis and deposit can influence the long-term usability of research data.",
-    image_url: "/assets/images/research_cycle.jpg",
     activity_overview: [
       ...activities,
       { slug: "integrity", title: "Integrity monitoring", icon: "bi bi-shield-check", description: "Use regular checks to identify unexpected changes to data." },
@@ -27,7 +26,7 @@ router.get("/", (req, res) => {
 
 router.get("/:slug", (req, res) => {
   const activity = activities.find(p => p.slug === req.params.slug);
-  if (!activity) return res.status(404).send("Practice not found");
+  if (!activity) return res.status(404).send("Activity not found");
   let content = "<p>Guidance for this topic is being developed.</p>";
   if (activity.file) {
     const filePath = path.join(__dirname, "..", "activities", activity.file);

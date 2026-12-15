@@ -176,13 +176,19 @@ async function applyBasePath() {
 }
 // Copy CSS, JavaScript, images and other public assets
 function copyAssets() {
-  return src('public/**/*', {
-    cwd: __dirname,
-    base: path.join(__dirname, 'public'),
-    dot: true,
-    encoding: false,
-    allowEmpty: true
-  }).pipe(dest(DIST_DIR));
+  return src(
+    [
+      'public/**/*',
+      '!public/policies/**/*.md'
+    ],
+    {
+      cwd: __dirname,
+      base: path.join(__dirname, 'public'),
+      dot: true,
+      encoding: false,
+      allowEmpty: true
+    }
+  ).pipe(dest(DIST_DIR));
 }
 
 exports.clean = clean;

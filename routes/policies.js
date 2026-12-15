@@ -24,7 +24,14 @@ router.get("/", (req, res) => {
 router.get("/:slug", (req, res) => {
   const policy = policies.find(p => p.slug === req.params.slug);
   if (!policy) return res.status(404).send("Document not found");
-  const filePath = path.join(__dirname, "..", "policies", policy.file);
+  const filePath = path.join(
+  __dirname,
+  "..",
+  "public",
+  "docs",
+  "policies",
+  policy.file
+);
   const markdown = fs.readFileSync(filePath, "utf8");
   res.render("policies", {
     title: policy.title,
