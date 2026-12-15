@@ -7,7 +7,7 @@ router.get('/', (req, res) => {
     first_heading: "Digital Preservation Services",
     second_heading: "Providing access to data over time",
     elevator:
-      'Digital Preservation Services helps protect, maintain and provide access to research data and over time.',
+      'Digital Preservation Services helps protect, maintain and provide access to research data over time.',
     btn_gold: "Explore our services",
     btn_outline: "Learn about preservation",
 
