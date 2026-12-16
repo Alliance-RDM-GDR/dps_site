@@ -1,22 +1,129 @@
-<section class="hero">
+<section class="hero news-hero">
   <div class="container">
-    <div class="row align-items-center g-4">
-      <div class="col-lg-7">
-        <p class="eyebrow">NEWS &amp; EVENTS</p>
-        <h1>Stay informed.</h1>
-        <p class="page-lead">Find updates, events and learning opportunities from Digital Preservation Services.</p>
-      </div>
-    </div>
+    <p class="eyebrow">New &amp; Updates</p>
+    <h1>Stay informed.</h1>
+    <p class="page-lead">
+      Announcements, project updates, events and learning opportunities
+      from Digital Preservation Services.
+    </p>
   </div>
 </section>
-<section class="section-pad">
+
+<section>
   <div class="container">
-    <div class="news-tabs" role="group" aria-label="News categories"><span class="active">All
-        updates</span><span>News</span><span>Events</span><span>Learning</span></div>
-    <div class="news-empty"><span class="feature-icon"><i class="bi bi-megaphone"></i></span>
-      <h2 class="mt-3">Updates are coming soon</h2>
-      <p>Check back for announcements, workshops, presentations and other digital preservation learning opportunities.
-      </p><a class="btn btn-teal" href="/resources">Explore learning resources</a>
-    </div>
+
+    {{#if hasNews}}
+
+      {{#if featured}}
+      <section class="news-featured mb-5" aria-labelledby="featured-heading">
+        <div class="news-featured-copy">
+          <span class="news-category">Featured · {{featured.category}}</span>
+          <p class="news-date">{{featured.formattedDate}}</p>
+          <h2 id="featured-heading">{{featured.title}}</h2>
+          <p>{{featured.summary}}</p>
+          <a class="btn btn-teal" href="/news/{{featured.slug}}">
+            Read the story
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        {{#if featured.image}}
+          <img
+            class="news-featured-image"
+            src="{{featured.image}}"
+            alt="{{featured.imageAlt}}"
+          >
+        {{/if}}
+      </section>
+      {{/if}}
+
+      <div class="news-tools">
+        <div class="news-search-wrap">
+          <label for="newsSearch" class="form-label">Search news</label>
+          <input
+            id="newsSearch"
+            class="form-control"
+            type="search"
+            placeholder="Search titles and descriptions..."
+          >
+        </div>
+
+        <div class="news-category-wrap">
+          <label for="newsCategory" class="form-label">Filter by category</label>
+          <select id="newsCategory" class="form-select">
+            <option value="all">All categories</option>
+            {{#each categories}}
+              <option value="{{this}}">{{this}}</option>
+            {{/each}}
+          </select>
+        </div>
+      </div>
+
+      <div class="news-results-heading">
+        <h2>Latest updates</h2>
+        <span id="newsResultCount" aria-live="polite"></span>
+      </div>
+
+      <div class="news-grid" id="newsGrid">
+        {{#each news}}
+        <article class="news-card" data-category="{{category}}">
+
+          {{#if image}}
+          <a class="news-card-image-link" href="/news/{{slug}}">
+            <img
+              class="news-card-image"
+              src="{{image}}"
+              alt="{{imageAlt}}"
+              loading="lazy"
+            >
+          </a>
+          {{/if}}
+
+          <div class="news-card-body">
+            <p class="news-card-meta">
+              <span class="news-category">{{category}}</span>
+              <span>{{formattedDate}}</span>
+            </p>
+
+            <h3>
+              <a href="/news/{{slug}}">{{title}}</a>
+            </h3>
+
+            <p>{{summary}}</p>
+
+            <a class="news-read-more" href="/news/{{slug}}">
+              Read more
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </article>
+        {{/each}}
+      </div>
+
+      <p class="news-no-results" id="newsNoResults" hidden>
+        No news items match your search. Try another keyword or category.
+      </p>
+
+    {{else}}
+
+      <div class="news-empty">
+        <span class="feature-icon">
+          <i class="bi bi-megaphone" aria-hidden="true"></i>
+        </span>
+
+        <h2 class="mt-3">Updates are coming soon</h2>
+
+        <p>
+          Check back for announcements, project updates, events and
+          digital preservation learning opportunities.
+        </p>
+
+        <a class="btn btn-teal" href="/resources">
+          Explore learning resources
+        </a>
+      </div>
+
+    {{/if}}
+
   </div>
 </section>

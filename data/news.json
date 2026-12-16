@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "national-dps-pilot",
+    "title": "National Digital Preservation Services Pilot",
+    "summary": "The Digital Research Alliance of Canada (DRAC) is developing a national Digital Preservation Service (DPS) to support the long-term accessibility, integrity, and usability of Canadian research data.",
+    "date": "2026-12-15",
+    "category":"Project",
+    "author": "Maaike Bos, Digital Preservation Analyst",
+    "image": "/assets/images/Cascading_1010s.jpg",
+    "imageAlt": "1s and 0s falling on a blue background.",
+    "featured": false,
+    "status": "published",
+    "contentFile": "national-dps.md",
+    "links": []
+  }
+]

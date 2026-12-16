@@ -8,6 +8,7 @@ const app = require('./app');
 const { policies } = require('./routes/policies');
 const { activities } = require("./routes/activities");
 const { services } = require("./routes/services");
+const { getNews } = require("./routes/news");
 
 const VIEWS_DIR = path.join(__dirname, 'views');
 const DIST_DIR = path.join(__dirname, 'dist');
@@ -18,7 +19,8 @@ async function discoverPages() {
     cwd: VIEWS_DIR,
     ignore: [
       'layouts/**',
-      'partials/**'
+      'partials/**',
+      'news-article.handlebars'
     ]
   });
 
@@ -66,6 +68,13 @@ function discoverServicePages() {
   }));
 }
 
+// Discover pages generated from published news articles.
+function discoverNewsPages() {
+  return getNews().map(item => ({
+    route: `/news/${item.slug}`,
+    output: path.join('news', item.slug, 'index.html')
+  }));
+}
 
 // Remove previous build
 async function clean() {
@@ -83,12 +92,14 @@ async function renderPages() {
   const policyPages = discoverPolicyPages();
   const practicePages = discoverActivitiesPages();
   const servicePages = discoverServicePages();
+  const newsPages = discoverNewsPages();
 
   const pages = [
     ...regularPages,
     ...policyPages,
     ...practicePages,
-    ...servicePages
+    ...servicePages,
+    ...newsPages
   ];
   // Remove duplicate routes
   const uniquePages = [
@@ -97,6 +108,8 @@ async function renderPages() {
 
   console.log(`Found ${regularPages.length} regular page templates`);
   console.log(`Found ${policyPages.length} policy documents`);
+  console.log(`Found ${newsPages.length} published news articles`);
+
   console.log(`Rendering ${uniquePages.length} pages`);
 
   const server = app.listen(0, '127.0.0.1');
@@ -192,12 +205,13 @@ function copyAssets() {
 }
 
 exports.clean = clean;
-exports.discoverPages = discoverPages;
-exports.discoverPolicyPages = discoverPolicyPages;
 exports.renderPages = renderPages;
 exports.copyAssets = copyAssets;
+exports.discoverPages = discoverPages;
+exports.discoverPolicyPages = discoverPolicyPages;
 exports.discoverActivitiesPages = discoverActivitiesPages;
 exports.discoverServicePages = discoverServicePages;
+exports.discoverNewsPages = discoverNewsPages;
 
 exports.build = series(
   clean,

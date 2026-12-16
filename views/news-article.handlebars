@@ -1,0 +1,101 @@
+{{#if notFound}}
+
+<section class="section-pad mt-3">
+  <div class="container">
+    <h1>News item not found</h1>
+    <p>This news item may have been unpublished or moved.</p>
+    <a href="/news">Return to news</a>
+  </div>
+</section>
+
+{{else}}
+
+<article class="news-article">
+  <div class="container news-article-container">
+
+    <nav class="news-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/news">News &amp; Updates</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{article.title}}</span>
+    </nav>
+
+    <header class="news-article-header mt-4">
+      <span class="news-category mb-3">{{article.category}}</span>
+
+      <h1>{{article.title}}</h1>
+
+      {{#if article.author}}
+        <p class="news-byline">By {{article.author}}<span class="news-date"> ● {{article.formattedDate}}</span></p> 
+      {{/if}}
+    </header>
+    <hr>
+
+    <div class="news-article-content">
+  {{{article.html}}}
+  </div>
+    </div>
+
+    {{#if article.hasLinks}}
+      <aside class="news-related-links">
+        <h2>Related links</h2>
+        <ul>
+          {{#each article.links}}
+            <li>
+              <a href="{{url}}" target="_blank" rel="noopener noreferrer">
+                {{label}}
+              </a>
+            </li>
+          {{/each}}
+        </ul>
+      
+      </aside>
+      
+    {{/if}}
+
+    
+    <div class="container mb-3">
+        <hr>
+    <a class="news-back-link mb-3 btn btn-teal btn-sm" href="/news">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      Back to all news
+    </a>
+    </div>
+
+    {{#if related.length}}
+      <section class="news-related">
+        <h2>Related updates</h2>
+
+        <div class="news-grid">
+          {{#each related}}
+            <article class="news-card">
+              <div class="news-card-body">
+
+                <p class="news-card-meta">
+                  <span class="news-category">{{category}}</span>
+                  <span>{{formattedDate}}</span>
+                </p>
+
+                <h3>
+                  <a href="/news/{{slug}}">{{title}}</a>
+                </h3>
+
+                <p>{{summary}}</p>
+
+                <a class="news-read-more" href="/news/{{slug}}">
+                  Read more
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+
+              </div>
+            </article>
+          {{/each}}
+        </div>
+      </section>
+    {{/if}}
+
+  </div>
+</article>
+
+{{/if}}
